@@ -52,6 +52,21 @@ body.weather-fog{background:radial-gradient(ellipse at 40% 0%,#8193a6 0%,#4a6078
 }
 @media(prefers-reduced-motion:reduce){#weatherFX{display:none}}
 @media(min-width:500px){body{padding-top:24px}.temp{font-size:88px}}
+
+/* v4: force content to use the full device viewport and avoid right-side gutter */
+html, body { width:100%; min-width:0; margin:0; overflow-x:hidden; }
+body { padding-left:0 !important; padding-right:0 !important; }
+.app { width:100% !important; max-width:620px !important; margin-left:auto !important; margin-right:auto !important; padding-left:12px; padding-right:12px; }
+.top { width:100%; min-width:0; margin-left:0; margin-right:0; gap:7px; }
+.brand { min-width:0; flex:0 1 auto; font-size:clamp(16px,4.8vw,21px); }
+.search { flex:1 1 auto; min-width:0; }
+.search input { width:100%; min-width:0; flex:1 1 auto; }
+.iconbtn { width:40px; min-width:40px; flex:0 0 40px; }
+.view, .hero, .section, .panel, .tip, .metrics { width:100%; min-width:0; }
+.hourly { max-width:100%; }
+@media (min-width:621px) {
+  .app { max-width:620px !important; }
+}
 </style>
 </head>
 <body><canvas id="weatherFX" aria-hidden="true"></canvas><main class="app">
