@@ -70,7 +70,7 @@ body { padding-left:0 !important; padding-right:0 !important; }
 </style>
 </head>
 <body><canvas id="weatherFX" aria-hidden="true"></canvas><main class="app">
-<header class="top"><div class="brand"><span class="logo">🌦️</span>WeatherWear</div><div class="search"><input id="cityInput" placeholder="Город" value="Москва"><button class="iconbtn" id="searchBtn" aria-label="Найти">⌕</button><button class="iconbtn" id="geoBtn" aria-label="Моё местоположение">◎</button></div></header>
+<header class="top"><div class="brand"><span class="logo">🌦️</span>WeatherWear</div><div class="search"><input id="cityInput" placeholder="Город" value="Москва"><button class="iconbtn" id="searchBtn" aria-label="Найти">⌕</button></div></header>
 <div id="status" class="status">Загружаем прогноз…</div>
 <section id="weatherView" class="view active">
 <div id="weatherContent" class="hidden">
@@ -139,7 +139,7 @@ function renderCities(){$('cityList').innerHTML=favorites.map(c=>`<div class="ci
 function showView(name){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(name+'View').classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.view===name));if(name==='cities')renderCities()}
 document.querySelectorAll('.navbtn').forEach(x=>x.onclick=()=>showView(x.dataset.view));
 $('searchBtn').onclick=()=>load($('cityInput').value.trim());$('cityInput').onkeydown=e=>{if(e.key==='Enter')load($('cityInput').value.trim())};
-$('geoBtn').onclick=()=>{if(!navigator.geolocation){status('Геолокация недоступна. Введи город вручную.');return}status('Определяем местоположение…');navigator.geolocation.getCurrentPosition(async p=>{try{const u=`https://api.openweathermap.org/data/2.5/weather?lat=${p.coords.latitude}&lon=${p.coords.longitude}&appid=${API}&units=metric&lang=ru`;const r=await fetch(u);const a=await r.json();load(a.name)}catch{status('Не удалось определить город.')}},()=>status('Разреши Safari доступ к геолокации или введи город вручную.'))};
+
 $('sendBtn').onclick=()=>send();$('chatInput').onkeydown=e=>{if(e.key==='Enter')send()};document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>send(b.dataset.q));
 $('addCity').onclick=()=>{const c=$('newCity').value.trim();if(c&&!favorites.some(x=>x.toLowerCase()===c.toLowerCase())){favorites.push(c);localStorage.setItem('ww-favs',JSON.stringify(favorites));$('newCity').value='';selectedFavorite=c;renderCities()}};
 $('showCityWeather').onclick=()=>{load(selectedFavorite);showView('weather')};$('removeCity').onclick=()=>{if(favorites.length>1){favorites=favorites.filter(x=>x!==selectedFavorite);localStorage.setItem('ww-favs',JSON.stringify(favorites));selectedFavorite=favorites[0];renderCities()}};
